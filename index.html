@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Driver Drowsiness Detection</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- TensorFlow -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Pantalla de carga -->
+
+    <div id="loader">
+
+        <div class="loader-box">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <h2>AI Driver Drowsiness Detection</h2>
+
+            <p>Cargando modelo de Inteligencia Artificial...</p>
+
+            <div class="loading-bar">
+
+                <div class="loading-progress"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard -->
+
+    <div class="dashboard">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>
+
+                    <i class="fa-solid fa-car-side"></i>
+
+                    AI Driver Drowsiness Detection
+
+                </h1>
+
+                <span>
+
+                    Sistema Inteligente de Detección de Fatiga
+
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- CONTENIDO -->
+
+        <main>
+
+            <!-- IZQUIERDA -->
+
+            <section class="left-panel">
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-video"></i>
+
+                        Cámara en Tiempo Real
+
+                    </h2>
+
+                    <div id="webcam-container"></div>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-camera"></i>
+
+                        Frame Capturado
+
+                    </h2>
+
+                    <canvas id="capturedFrame"></canvas>
+
+                </div>
+
+            </section>
+
+            <!-- DERECHA -->
+
+            <section class="right-panel">
+
+                <div class="card status-card">
+
+                    <h2>
+
+                        Estado del Conductor
+
+                    </h2>
+
+                    <div id="estado">
+
+                        Esperando modelo...
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>
+
+                        Nivel de Confianza
+
+                    </h2>
+
+                    <div id="label-container"></div>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>
+
+                        Controles
+
+                    </h2>
+
+                    <div class="buttons">
+
+                        <button id="btnRealtime">
+
+                            <i class="fa-solid fa-play"></i>
+
+                            Tiempo Real
+
+                        </button>
+
+                        <button id="btnCapture">
+
+                            <i class="fa-solid fa-camera"></i>
+
+                            Analizar Frame
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
